@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../../../OneDrive/Documents/javascript"
+		},
+		{
+			"path": "../../images"
+		},
+		{
+			"path": "../../currency convertor"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "currency-converter-pro"
+	}
+}

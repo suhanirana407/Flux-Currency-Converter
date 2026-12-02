@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Flux — Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Flux home"><span class="brand-mark">↗</span><span>flux<span class="brand-dot">.</span></span></a>
+    <nav><a class="nav-active" href="#converter">Converter</a><a href="#activity">Recent activity</a></nav>
+    <div class="live-pill"><span class="pulse"></span> Reference rates</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> CURRENCY EXCHANGE, SIMPLIFIED</div>
+      <h1>Money moves.<br><span>Make it count.</span></h1>
+      <p class="hero-copy">Convert currencies with clear, up-to-date reference rates.<br class="desktop-break"> Simple, fast, and built for wherever life takes you.</p>
+    </section>
+
+    <section class="workspace" id="converter">
+      <div class="converter-card">
+        <div class="card-heading">
+          <div><div class="section-kicker">CONVERTER</div><h2>Make a conversion</h2></div>
+          <button class="icon-button" id="refreshBtn" title="Refresh exchange rate" aria-label="Refresh exchange rate">↻</button>
+        </div>
+
+        <div class="amount-label-row"><label for="amount">You send</label><span class="mini-label">AMOUNT</span></div>
+        <div class="amount-wrap"><span class="amount-prefix" id="fromSymbol">$</span><input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Amount to convert"></div>
+
+        <div class="currency-row">
+          <div class="currency-field">
+            <label for="fromCurrency">From</label>
+            <div class="select-wrap"><span class="currency-flag" id="fromFlag">🇺🇸</span><select id="fromCurrency" aria-label="Convert from currency"></select></div>
+          </div>
+          <button class="swap-button" id="swapBtn" aria-label="Swap currencies" title="Swap currencies">⇅</button>
+          <div class="currency-field">
+            <label for="toCurrency">To</label>
+            <div class="select-wrap"><span class="currency-flag" id="toFlag">🇮🇳</span><select id="toCurrency" aria-label="Convert to currency"></select></div>
+          </div>
+        </div>
+
+        <button class="convert-button" id="convertBtn"><span>Convert currency</span><span>→</span></button>
+
+        <div class="result-panel" aria-live="polite">
+          <div class="result-top"><span>YOU RECEIVE</span><span class="result-badge"><span class="pulse"></span> ESTIMATED</span></div>
+          <div class="result-value" id="resultValue">—</div>
+          <div class="result-meta" id="resultMeta">Choose currencies and convert to see the latest rate.</div>
+        </div>
+        <div class="rate-foot"><span id="rateDate">Rates provided by Frankfurter</span><button id="copyBtn" class="copy-button" disabled>Copy result <span>⧉</span></button></div>
+        <p class="error-message" id="errorMessage" role="alert"></p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-card insight-card">
+          <div class="side-icon">✳</div>
+          <div class="section-kicker">QUICK INSIGHT</div>
+          <h3>Know your<br>exchange rate.</h3>
+          <p>See the rate used for your conversion before you make your next move.</p>
+          <div class="insight-divider"></div>
+          <div class="insight-line"><span>Base currency</span><strong id="insightBase">USD</strong></div>
+          <div class="insight-line"><span>Target currency</span><strong id="insightQuote">INR</strong></div>
+          <div class="insight-line"><span>Rate source</span><strong>Frankfurter</strong></div>
+        </div>
+        <div class="side-card popular-card">
+          <div class="popular-heading"><div><div class="section-kicker">GET STARTED</div><h3>Popular pairs</h3></div><span class="sparkle">✦</span></div>
+          <div class="pair-list">
+            <button class="pair-chip" data-from="USD" data-to="INR"><span>🇺🇸 → 🇮🇳</span><strong>USD / INR</strong><i>↗</i></button>
+            <button class="pair-chip" data-from="EUR" data-to="USD"><span>🇪🇺 → 🇺🇸</span><strong>EUR / USD</strong><i>↗</i></button>
+            <button class="pair-chip" data-from="GBP" data-to="EUR"><span>🇬🇧 → 🇪🇺</span><strong>GBP / EUR</strong><i>↗</i></button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="activity-section" id="activity">
+      <div class="activity-heading"><div><div class="section-kicker">YOUR WORKSPACE</div><h2>Recent activity</h2></div><button id="clearHistoryBtn" class="text-button">Clear history</button></div>
+      <div class="history-card" id="historyList"><div class="empty-state"><span>◷</span><p>Your recent conversions will appear here.</p></div></div>
+    </section>
+
+    <section class="trust-strip"><div><span class="trust-icon">◎</span><span><strong>No sign-up needed</strong><small>Start converting instantly</small></span></div><div><span class="trust-icon">⌁</span><span><strong>Free reference rates</strong><small>Powered by Frankfurter API</small></span></div><div><span class="trust-icon">▣</span><span><strong>Responsive by design</strong><small>Works across your devices</small></span></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>flux<span class="brand-dot">.</span></span></a><p>Built with curiosity and code. <span>Exchange rates are indicative reference rates, not trading quotes.</span></p><a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">Rate data by Frankfurter ↗</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
